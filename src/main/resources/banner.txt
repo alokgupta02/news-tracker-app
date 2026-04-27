@@ -1,0 +1,20 @@
+ _   _                 _____               _
+| \ | |               |_   _|             | |
+|  \| | _____      _____| |_ __ __ _  ___| | _____ _ __
+| . ` |/ _ \ \ /\ / / __| | '__/ _` |/ __| |/ / _ \ '__|
+| |\  |  __/\ V  V /\__ \ | | | (_| | (__|   <  __/ |
+|_| \_|\___| \_/\_/ |___/_|_|  \__,_|\___|_|\_\___|_|
+
+=========================================================
+  NewsTracker Service  -  Spring Boot  -  Java 17
+=========================================================
+  >  Server   : http://localhost:8080
+  >  Swagger  : http://localhost:8080/swagger-ui.html
+  >  API Docs : http://localhost:8080/v3/api-docs
+  >  H2 DB    : http://localhost:8080/h2-console
+  >  Health   : http://localhost:8080/actuator/health
+  >  Info     : http://localhost:8080/actuator/info
+---------------------------------------------------------
+  Profiles active : dev
+  Log file        : logs/news-tracker-service.log
+=========================================================

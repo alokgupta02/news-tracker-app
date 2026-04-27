@@ -1,0 +1,227 @@
+{
+  "info": {
+    "name": "NewsTracker Service",
+    "_postman_id": "newstracker-collection-v1",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "description": "CRUD API collection for NewsTracker microservice"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:8080" }
+  ],
+  "item": [
+    {
+      "name": "Reporter",
+      "item": [
+        {
+          "name": "Get All Reporters",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/v1/reporters?page=0&size=10&sort=id,asc",
+            "header": []
+          }
+        },
+        {
+          "name": "Get Reporter by ID",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/v1/reporters/1",
+            "header": []
+          }
+        },
+        {
+          "name": "Create Reporter",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/v1/reporters",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Jane Doe\",\n  \"email\": \"jane.doe@newsroom.com\",\n  \"phone\": \"555-0199\",\n  \"designation\": \"Staff Reporter\",\n  \"dept_name\": \"World Desk\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Update Reporter",
+          "request": {
+            "method": "PUT",
+            "url": "{{baseUrl}}/api/v1/reporters/1",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Alice Johnson Updated\",\n  \"email\": \"alice.updated@newsroom.com\",\n  \"phone\": \"555-0101\",\n  \"designation\": \"Chief Correspondent\",\n  \"dept_name\": \"Politics Desk\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Delete Reporter",
+          "request": {
+            "method": "DELETE",
+            "url": "{{baseUrl}}/api/v1/reporters/1",
+            "header": []
+          }
+        }
+      ]
+    },
+    {
+      "name": "Article",
+      "item": [
+        {
+          "name": "Get All Articles",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/v1/articles?page=0&size=10&sort=id,asc",
+            "header": []
+          }
+        },
+        {
+          "name": "Get Article by ID",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/v1/articles/1",
+            "header": []
+          }
+        },
+        {
+          "name": "Create Article (Draft)",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/v1/articles",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"reporter_id\": 1,\n  \"title\": \"Breaking: New Climate Agreement Signed\",\n  \"content\": \"World leaders gathered in Geneva on Monday to sign a historic climate agreement...\",\n  \"source_url\": \"https://news.example.com/climate-agreement\",\n  \"category\": \"ENVIRONMENT\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Update Article",
+          "request": {
+            "method": "PUT",
+            "url": "{{baseUrl}}/api/v1/articles/8",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"UN Summit on Food Security Opens - Day Two\",\n  \"content\": \"Updated: The second day of the UN summit focused on emergency aid distribution across conflict zones...\",\n  \"source_url\": \"https://news.example.com/un-summit-day2\",\n  \"category\": \"WORLD\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Delete Article",
+          "request": {
+            "method": "DELETE",
+            "url": "{{baseUrl}}/api/v1/articles/8",
+            "header": []
+          }
+        },
+        {
+          "name": "Submit Article (DRAFT -> SUBMITTED)",
+          "request": {
+            "method": "PATCH",
+            "url": "{{baseUrl}}/api/v1/articles/10/submit",
+            "header": []
+          }
+        },
+        {
+          "name": "Update Article Status (Admin)",
+          "request": {
+            "method": "PATCH",
+            "url": "{{baseUrl}}/api/v1/articles/4/status",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"UNDER_REVIEW\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Get Articles by Reporter",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/v1/articles/reporter/1?page=0&size=10",
+            "header": []
+          }
+        },
+        {
+          "name": "Get Articles by Status",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/v1/articles/status/SUBMITTED?page=0&size=10",
+            "header": []
+          }
+        }
+      ]
+    },
+    {
+      "name": "MediaFile",
+      "item": [
+        {
+          "name": "Upload Files to Article",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/v1/media/articles/1",
+            "header": [],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                { "key": "files", "type": "file", "src": "" }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get Media Files by Article",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/v1/media/articles/1",
+            "header": []
+          }
+        },
+        {
+          "name": "Get Media File by ID",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/v1/media/1",
+            "header": []
+          }
+        },
+        {
+          "name": "Delete Media File",
+          "request": {
+            "method": "DELETE",
+            "url": "{{baseUrl}}/api/v1/media/1",
+            "header": []
+          }
+        }
+      ]
+    },
+    {
+      "name": "Dashboard",
+      "item": [
+        {
+          "name": "Get Summary",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/v1/dashboard/summary",
+            "header": []
+          }
+        },
+        {
+          "name": "Get Reporter Performance (All-time)",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/v1/dashboard/reporter-performance",
+            "header": []
+          }
+        },
+        {
+          "name": "Get Reporter Performance by Date",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/v1/dashboard/reporter-performance?date=2024-02-01",
+            "header": []
+          }
+        }
+      ]
+    }
+  ]
+}
